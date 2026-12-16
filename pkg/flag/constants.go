@@ -1,6 +1,10 @@
 //revive:disable:max-public-structs
 
+//revive:disable:package-naming
+
 package flag
+
+//revive:disable:package-naming
 
 type TargetURLKey struct{}
 type TargetUserKey struct{}

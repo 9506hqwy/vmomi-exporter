@@ -2,6 +2,9 @@ enableAllRules = true
 errorCode = 1
 warningCode = 2
 
+[rule.add-constant]
+Disabled = true
+
 [rule.exported]
 Disabled = true
 

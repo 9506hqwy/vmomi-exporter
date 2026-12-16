@@ -1,10 +1,11 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"fmt"
 	"log"
-	"sort"
+	"slices"
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
@@ -78,8 +79,8 @@ var counterCmd = &cobra.Command{
 			log.Fatalf("GetCounterInfo error: %v", err)
 		}
 
-		sort.Slice(*counters, func(a, b int) bool {
-			return (*counters)[a].ID < (*counters)[b].ID
+		slices.SortFunc(*counters, func(a, b vmomi.CounterInfo) int {
+			return cmp.Compare(a.ID, b.ID)
 		})
 
 		cnts := []config.Counter{}
@@ -149,8 +150,8 @@ var entityCmd = &cobra.Command{
 			}
 		}
 
-		sort.Slice(*entities, func(a, b int) bool {
-			return (*entities)[a].Type < (*entities)[b].Type
+		slices.SortFunc(*entities, func(a, b vmomi.Entity) int {
+			return cmp.Compare(a.Type, b.Type)
 		})
 
 		roots := []config.Root{}
@@ -188,8 +189,8 @@ var instanceCmd = &cobra.Command{
 			log.Fatalf("GetInstanceInfo error: %v", err)
 		}
 
-		sort.Slice(*instances, func(a, b int) bool {
-			return (*instances)[a].EntityType < (*instances)[b].EntityType
+		slices.SortFunc(*instances, func(a, b vmomi.InstanceInfo) int {
+			return cmp.Compare(a.EntityType, b.EntityType)
 		})
 
 		inses := []config.Instance{}

@@ -318,9 +318,7 @@ func initTraversal(
 	cache map[string]*types.TraversalSpec,
 ) *types.TraversalSpec {
 	spec := &types.TraversalSpec{
-		SelectionSpec: types.SelectionSpec{
-			Name: name,
-		},
+		Name: name,
 		Type: moType,
 		Path: path,
 		Skip: new(false),
